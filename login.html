@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | {biz}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/favicon.png" type="image/png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a href="index.html" class="logo" data-logo></a>
+      <a href="index.html" class="btn btn-sm btn-ghost">Back to site</a>
+    </div>
+  </header>
+
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="tabs">
+        <button id="tabLogin" class="active" type="button">Log in</button>
+        <button id="tabSignup" type="button">Sign up</button>
+      </div>
+
+      <form id="loginForm" class="stack">
+        <h2>Welcome back</h2>
+        <div><label for="lEmail">Email</label><input id="lEmail" type="email" required autocomplete="email" /></div>
+        <div><label for="lPass">Password</label><input id="lPass" type="password" required autocomplete="current-password" /></div>
+        <button class="btn btn-primary" style="width:100%" type="submit">Log in</button>
+        <p class="form-note center"><a href="#" id="forgot">Forgot password?</a></p>
+      </form>
+
+      <form id="signupForm" class="stack hidden">
+        <h2>Create your account</h2>
+        <p class="muted" style="margin-top:0">Track your requests, invoices and project progress.</p>
+        <div><label for="sName">Full name</label><input id="sName" required autocomplete="name" /></div>
+        <div><label for="sEmail">Email</label><input id="sEmail" type="email" required autocomplete="email" /></div>
+        <div><label for="sPhone">Phone / WhatsApp</label><input id="sPhone" autocomplete="tel" /></div>
+        <div><label for="sPass">Password (min 6 characters)</label><input id="sPass" type="password" minlength="6" required autocomplete="new-password" /></div>
+        <button class="btn btn-primary" style="width:100%" type="submit">Create account</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (async function () {
+      await UI.initChrome();
+      const $ = (id) => document.getElementById(id);
+      const next = new URLSearchParams(location.search).get("next");
+      const go = (u) => (location.href = u.isAdmin ? "admin.html" : next && next !== "admin.html" ? next : "account.html");
+
+      const existing = await DB.currentUser();
+      if (existing) return go(existing);
+
+      function show(signup) {
+        $("tabLogin").classList.toggle("active", !signup);
+        $("tabSignup").classList.toggle("active", signup);
+        $("loginForm").classList.toggle("hidden", signup);
+        $("signupForm").classList.toggle("hidden", !signup);
+      }
+      $("tabLogin").onclick = () => show(false);
+      $("tabSignup").onclick = () => show(true);
+      if (location.hash === "#signup") show(true);
+
+      async function busy(form, fn) {
+        const b = form.querySelector("button[type=submit]");
+        const t = b.textContent;
+        b.disabled = true; b.textContent = "Please wait...";
+        try { await fn(); } catch (e) { UI.toast(UI.friendlyError(e), "err"); b.disabled = false; b.textContent = t; }
+      }
+
+      $("loginForm").onsubmit = (e) => {
+        e.preventDefault();
+        busy(e.target, async () => go(await DB.signIn($("lEmail").value.trim(), $("lPass").value)));
+      };
+      $("signupForm").onsubmit = (e) => {
+        e.preventDefault();
+        busy(e.target, async () => go(await DB.signUp({
+          name: $("sName").value.trim(),
+          email: $("sEmail").value.trim().toLowerCase(),
+          phone: $("sPhone").value.trim(),
+          password: $("sPass").value,
+        })));
+      };
+      $("forgot").onclick = async (e) => {
+        e.preventDefault();
+        const email = $("lEmail").value.trim();
+        if (!email) return UI.toast("Enter your email above first.", "err");
+        try { await DB.resetPassword(email); UI.toast("Password reset email sent."); }
+        catch (err) { UI.toast(UI.friendlyError(err), "err"); }
+      };
+    })();
+  </script>
+</body>
+</html>

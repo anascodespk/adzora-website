@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account | {biz}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/favicon.png" type="image/png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a href="index.html" class="logo" data-logo></a>
+      <nav class="nav-links"><a href="index.html#services">Services</a><a href="index.html#contact">Contact</a></nav>
+      <div class="nav-right"><span id="nav-auth"></span><button id="burger" aria-label="Menu" data-icon="menu"></button></div>
+    </div>
+  </header>
+
+  <section style="padding-top:2.5rem" class="section-soft">
+    <div class="container">
+      <div class="dash-head">
+        <div>
+          <h2 id="hello">My Account</h2>
+          <p class="muted" style="margin:0" id="subHello"></p>
+        </div>
+        <div class="actions">
+          <a href="index.html#apply" class="btn btn-primary">Request a service</a>
+          <a id="waBtn" class="btn btn-wa" target="_blank" rel="noopener">WhatsApp us</a>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><span>Total requests</span><b id="kTotal">-</b></div>
+        <div class="kpi"><span>In progress</span><b id="kProg">-</b></div>
+        <div class="kpi"><span>Completed</span><b id="kDone">-</b></div>
+        <div class="kpi"><span>Amount due</span><b id="kDue">-</b></div>
+      </div>
+
+      <h3>My Requests</h3>
+      <div id="requests"><div class="empty">Loading...</div></div>
+
+      <h3 style="margin-top:2.5rem">My Invoices</h3>
+      <div class="table-wrap" id="invoices"><div class="empty">Loading...</div></div>
+    </div>
+  </section>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (async function () {
+      const { esc, money, date, badge, waLink } = UI;
+      const user = await UI.requireUser();
+      if (!user) return;
+      if (user.isAdmin) return (location.href = "admin.html");
+      await UI.initChrome();
+
+      document.getElementById("hello").textContent = `Hi, ${user.name || "there"}`;
+      document.getElementById("subHello").textContent = user.email;
+      document.getElementById("waBtn").href = waLink(`Hi, this is ${user.name} (${user.email}).`);
+
+      const [reqs, invs] = await Promise.all([
+        DB.getMyRequests(user).catch((e) => { console.error(e); return []; }),
+        DB.getMyInvoices(user).catch((e) => { console.error(e); return []; }),
+      ]);
+
+      document.getElementById("kTotal").textContent = reqs.length;
+      document.getElementById("kProg").textContent = reqs.filter((r) => r.status === "in_progress").length;
+      document.getElementById("kDone").textContent = reqs.filter((r) => r.status === "done").length;
+      document.getElementById("kDue").textContent = money(invs.filter((i) => i.status !== "paid").reduce((s, i) => s + Number(i.amount || 0), 0));
+
+      const steps = { new: 1, in_progress: 2, done: 3 };
+      document.getElementById("requests").innerHTML = reqs.length
+        ? reqs.map((r) => {
+            const n = steps[r.status] || 0;
+            return `<div class="request-card">
+              <div class="request-top">
+                <div><b>${esc(r.serviceName)}</b><div class="muted" style="font-size:.88rem">Submitted ${date(r.createdAt)}</div></div>
+                ${badge(r.status)}
+              </div>
+              ${r.status === "cancelled" ? "" : `
+              <div class="progress"><div class="${n >= 1 ? "on" : ""}"></div><div class="${n >= 2 ? "on" : ""}"></div><div class="${n >= 3 ? "on" : ""}"></div></div>
+              <div class="progress-labels"><span>Received</span><span>In progress</span><span>Completed</span></div>`}
+              ${r.clientNote ? `<div class="note-box"><b>Update from us:</b> ${esc(r.clientNote)}</div>` : ""}
+            </div>`;
+          }).join("")
+        : `<div class="card empty">You haven't requested any service yet. <a href="index.html#apply">Apply now</a></div>`;
+
+      document.getElementById("invoices").innerHTML = invs.length
+        ? `<table><thead><tr><th>Invoice</th><th>Description</th><th>Amount</th><th>Due</th><th>Status</th></tr></thead><tbody>
+            ${invs.map((i) => `<tr>
+              <td>#${esc(i.number || i.id.slice(0, 6).toUpperCase())}</td>
+              <td>${esc(i.description)}</td>
+              <td><b>${money(i.amount)}</b></td>
+              <td>${date(i.dueDate)}</td>
+              <td>${badge(i.status)}</td></tr>`).join("")}
+          </tbody></table>`
+        : `<div class="empty">No invoices yet.</div>`;
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin | {biz}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/favicon.png" type="image/png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container nav" style="width:96%">
+      <div class="nav-right"><a href="index.html" class="logo" data-logo></a><span class="badge badge-gray">Admin</span></div>
+      <div class="nav-right"><a href="index.html" class="btn btn-sm btn-ghost" target="_blank">View site</a><span id="nav-auth"></span></div>
+    </div>
+  </header>
+
+  <div class="dash">
+    <aside class="sidebar" id="sidebar">
+      <button data-tab="overview" class="active"><span data-icon="overview" data-size="18"></span> Overview</button>
+      <button data-tab="requests"><span data-icon="inbox" data-size="18"></span> Requests <span class="count" id="cntNew">0</span></button>
+      <button data-tab="clients"><span data-icon="users" data-size="18"></span> Clients</button>
+      <button data-tab="services"><span data-icon="tools" data-size="18"></span> Services</button>
+      <button data-tab="invoices"><span data-icon="card" data-size="18"></span> Invoices</button>
+    </aside>
+    <main class="dash-main" id="main"><div class="empty">Loading...</div></main>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

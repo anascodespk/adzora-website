@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function myEmail() { return signedIn() && request.auth.token.email != null ? request.auth.token.email.lower() : ''; }
+
+    // Admin list — add your UID here manually in the Firebase Console
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Public services list, only admin can change
+    match /services/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Client profiles
+    match /users/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create, update: if signedIn() && request.auth.uid == uid;
+      allow delete: if isAdmin();
+    }
+
+    // Service requests: anyone can apply (guest or logged-in), clients see their own
+    match /requests/{id} {
+      allow create: if request.resource.data.status == 'new'
+        && request.resource.data.keys().hasAll(['name', 'email', 'phone', 'message'])
+        && (request.resource.data.uid == null
+            || (signedIn() && request.resource.data.uid == request.auth.uid));
+      allow read: if isAdmin()
+        || (signedIn() && (resource.data.uid == request.auth.uid || resource.data.email == myEmail()));
+      allow update, delete: if isAdmin();
+    }
+
+    // Private admin notes
+    match /adminNotes/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    // Invoices: admin manages, clients can read their own
+    match /invoices/{id} {
+      allow read: if isAdmin()
+        || (signedIn() && (resource.data.uid == request.auth.uid || resource.data.email == myEmail()));
+      allow write: if isAdmin();
+    }
+  }
+}
