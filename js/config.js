@@ -20,12 +20,12 @@ window.SITE = {
    the site runs in DEMO MODE (data saved only in this browser).
    ========================================================= */
 window.FIREBASE_CONFIG = {
-  apiKey: "PASTE_YOUR_API_KEY",
-  authDomain: "your-project.firebaseapp.com",
-  projectId: "your-project",
-  storageBucket: "your-project.appspot.com",
-  messagingSenderId: "000000000000",
-  appId: "1:000000000000:web:0000000000000000",
+  apiKey: "AIzaSyD3Ihym1eg8W-GUg8UTGwvCSUiuu4TdE9c",
+  authDomain: "adzora-agency.firebaseapp.com",
+  projectId: "adzora-agency",
+  storageBucket: "adzora-agency.firebasestorage.app",
+  messagingSenderId: "276017466374",
+  appId: "1:276017466374:web:5c6d954e49a7010fcf4787",
 };
 
 /* Services used to fill the site the first time (editable later in Admin). */
