@@ -9,6 +9,7 @@
   const wa = waLink(`Hi ${S.businessName}, I'm interested in your services.`);
   document.getElementById("cWa").href = wa;
   document.getElementById("waFloat").href = wa;
+  ["heroWa", "svcWa", "fWa"].forEach((id) => { const el = document.getElementById(id); if (el) el.href = wa; });
   document.getElementById("cEmail").href = `mailto:${S.email}`;
   document.getElementById("cEmailText").textContent = S.email;
   document.getElementById("cPhone").href = `tel:${S.phone.replace(/\s/g, "")}`;
@@ -76,15 +77,30 @@
     try {
       await DB.createRequest(data);
       form.reset();
+      // Until Firebase is connected, a submitted form only exists in the
+      // visitor's own browser, so hand the full details to WhatsApp instead
+      // of claiming the application was received.
+      const isDemo = DB.mode !== "firebase";
+      const waText = [
+        `Hi ${S.businessName}, I want to apply for ${data.serviceName}.`,
+        `Name: ${data.name}`,
+        data.business ? `Business: ${data.business}` : "",
+        data.phone ? `Phone: ${data.phone}` : "",
+        data.email ? `Email: ${data.email}` : "",
+        data.budget ? `Budget: ${data.budget}` : "",
+        data.message ? `Message: ${data.message}` : "",
+      ].filter(Boolean).join("\n");
       const m = UI.modal(`
         <div class="center">
           <div class="success-ico">${UI.icon("check", 34)}</div>
-          <h2>Application received</h2>
-          <p class="muted">Thank you, ${esc(data.name)}. We'll contact you within 24 hours about <b>${esc(data.serviceName)}</b>.</p>
+          <h2>${isDemo ? "One last step" : "Application received"}</h2>
+          <p class="muted">${isDemo
+            ? `Thank you, ${esc(data.name)}. Tap the button below to send your <b>${esc(data.serviceName)}</b> application to us on WhatsApp — that is how we receive it.`
+            : `Thank you, ${esc(data.name)}. We'll contact you within 24 hours about <b>${esc(data.serviceName)}</b>.`}</p>
           <div class="hero-cta" style="justify-content:center">
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(waText)}">${isDemo ? "Send application on WhatsApp" : "Message on WhatsApp"}</a>
             ${data.uid ? `<a class="btn btn-primary" href="account.html">Track my request</a>`
-                       : `<a class="btn btn-primary" href="login.html#signup">Create account to track</a>`}
-            <a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(`Hi, I just applied for ${data.serviceName}. My name is ${data.name}.`)}">Message on WhatsApp</a>
+                       : (isDemo ? "" : `<a class="btn btn-primary" href="login.html#signup">Create account to track</a>`)}
           </div>
         </div>`);
       if (user && !user.isAdmin) { // keep prefill
@@ -98,4 +114,52 @@
       btn.disabled = false; btn.textContent = "Submit application";
     }
   });
+})();
+
+/* Scroll ribbon: draw the line as the visitor scrolls into the footer. */
+(function () {
+  var section = document.querySelector(".scroll-ribbon");
+  if (!section) return;
+  var path = section.querySelector(".ribbon-path");
+  var copy = section.querySelector(".ribbon-copy");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+  function update() {
+    if (reduce) { path.style.strokeDashoffset = "0"; copy.style.opacity = "1"; return; }
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var sectionTop = section.getBoundingClientRect().top + window.scrollY;
+    var maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
+    var start = sectionTop - vh;
+    var progress = clamp((window.scrollY - start) / Math.max(1, maxScroll - start));
+    path.style.strokeDashoffset = String(100 * (1 - progress));
+    var copyProgress = clamp((progress - 0.52) / 0.34);
+    copy.style.opacity = String(copyProgress);
+    copy.style.transform = "translateY(" + String(18 * (1 - copyProgress)) + "px)";
+  }
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { update(); ticking = false; });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  update();
+})();
+
+/* Reveal sections/cards gently as they scroll into view. */
+(function () {
+  var els = document.querySelectorAll(".section-head, .card, .value, .faq, .hero-card");
+  if (!els.length || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  els.forEach(function (el, i) {
+    el.classList.add("reveal");
+    el.style.transitionDelay = String((i % 3) * 60) + "ms";
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
 })();

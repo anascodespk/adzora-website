@@ -3,10 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{biz} | Digital Marketing Services</title>
-  <meta name="description" content="Adzora Marketing Agency: social media, SEO, paid ads, content, design and websites for growing businesses." />
+  <title>Adzora Marketing Agency | Digital Marketing Services in Lahore</title>
+  <meta name="description" content="Adzora Marketing Agency helps Lahore businesses get more customers with social media management, SEO, paid ads, content, design and websites. Clear pricing and direct WhatsApp support." />
+  <link rel="canonical" href="https://anascodespk.github.io/adzora-website/" />
+  <meta name="theme-color" content="#0050f2" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Adzora Marketing Agency" />
+  <meta property="og:title" content="Adzora Marketing Agency | Digital Marketing Services in Lahore" />
+  <meta property="og:description" content="Social media, SEO, paid ads, content, design and websites for growing businesses — clear pricing, direct WhatsApp support." />
+  <meta property="og:url" content="https://anascodespk.github.io/adzora-website/" />
+  <meta property="og:image" content="https://anascodespk.github.io/adzora-website/assets/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Adzora Marketing Agency | Digital Marketing Services in Lahore" />
+  <meta name="twitter:description" content="Social media, SEO, paid ads, content, design and websites for growing businesses." />
+  <meta name="twitter:image" content="https://anascodespk.github.io/adzora-website/assets/logo.png" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ProfessionalService","name":"Adzora Marketing Agency","url":"https://anascodespk.github.io/adzora-website/","email":"anas.mughal03701774985@gmail.com","telephone":"+92 370 1774985","areaServed":["Lahore","Pakistan"],"description":"Digital marketing services: social media management, SEO, paid ads, content writing, graphic design and website development."}
+  </script>
   <link rel="icon" href="assets/favicon.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
@@ -32,13 +48,14 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="pill">Digital Marketing Agency</span>
-        <h1>Grow your business with <span class="grad-text">marketing that works</span></h1>
+        <span class="pill">Digital Marketing Agency — Lahore</span>
+        <h1>More customers for your business, with <span class="grad-text">marketing that works</span></h1>
         <p id="heroDesc"></p>
         <div class="hero-cta">
           <a href="#apply" class="btn btn-primary">Get started</a>
-          <a href="#services" class="btn btn-outline">View services</a>
+          <a id="heroWa" class="btn btn-wa" target="_blank" rel="noopener">Chat on WhatsApp</a>
         </div>
+        <p class="hero-trust">Clear pricing &bull; Reply within 24 hours &bull; Direct WhatsApp support</p>
       </div>
       <div class="hero-card">
         <h3>Why choose us?</h3>
@@ -79,6 +96,7 @@
         <p class="muted">Pick a service and apply in under a minute. Need something custom? Just tell us in the form.</p>
       </div>
       <div class="grid-3" id="servicesGrid"><div class="empty">Loading services...</div></div>
+      <p class="center muted services-note">Not sure which service fits your business? <a id="svcWa" target="_blank" rel="noopener">Talk to us on WhatsApp</a> and we will suggest the right plan.</p>
     </div>
   </section>
 
@@ -159,6 +177,22 @@
     </div>
   </section>
 
+  <!-- SCROLL RIBBON EFFECT (preview) -->
+  <section class="scroll-ribbon" aria-hidden="true">
+    <svg class="ribbon-svg" viewBox="0 0 1440 520" preserveAspectRatio="none" focusable="false">
+      <defs>
+        <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#0026ad"></stop>
+          <stop offset="0.55" stop-color="#0050f2"></stop>
+          <stop offset="1" stop-color="#1a8cff"></stop>
+        </linearGradient>
+      </defs>
+      <path class="ribbon-ghost" d="M -40 80 C 170 10, 370 35, 392 140 C 408 220, 305 262, 238 218 C 176 178, 205 102, 288 112 C 425 128, 525 305, 725 335 C 925 365, 1025 250, 1185 302 C 1325 347, 1405 432, 1485 478"></path>
+      <path class="ribbon-path" pathLength="100" d="M -40 80 C 170 10, 370 35, 392 140 C 408 220, 305 262, 238 218 C 176 178, 205 102, 288 112 C 425 128, 525 305, 725 335 C 925 365, 1025 250, 1185 302 C 1325 347, 1405 432, 1485 478"></path>
+    </svg>
+    <div class="ribbon-copy"><span>Adzora</span><strong>Let&rsquo;s grow your brand</strong></div>
+  </section>
+
   <footer class="footer">
     <div class="container footer-grid">
       <div>
@@ -171,7 +205,7 @@
       </div>
       <div>
         <h4>Get in touch</h4>
-        <a id="fMail"></a><a id="fTel"></a><a href="login.html">Client login</a>
+        <a id="fMail"></a><a id="fTel"></a><a id="fWa" target="_blank" rel="noopener">WhatsApp us</a><a href="login.html">Client login</a>
       </div>
     </div>
     <div class="container footer-bottom">&copy; <span id="year"></span> <span data-biz></span>. All rights reserved.</div>

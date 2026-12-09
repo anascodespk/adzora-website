@@ -6,7 +6,7 @@ window.SITE = {
   logo: "assets/logo.png",                // <- put your logo file here
   tagline: "We grow brands online.",
   description:
-    "Full-service digital marketing: social media, SEO, ads, content and design. Everything you need to get more customers.",
+    "Adzora helps Lahore businesses get more customers with social media, SEO, paid ads, content, design and websites — clear pricing, direct WhatsApp support and progress you can track.",
   whatsapp: "923701774985",               // <- WhatsApp number, international format, digits only
   email: "anas.mughal03701774985@gmail.com",          // <- your business email
   phone: "+92 370 1774985",
