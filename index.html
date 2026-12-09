@@ -24,7 +24,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261209b" />
+  <style>
+    .scroll-ribbon{position:relative;height:clamp(320px,42vw,520px);overflow:hidden;background:linear-gradient(180deg,#ffffff 0%,#eef4ff 100%)}
+    .ribbon-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+    .ribbon-ghost,.ribbon-path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:44}
+    .ribbon-ghost{stroke:rgba(0,80,242,.07)}
+    .ribbon-path{stroke:url(#ribbonGrad);stroke-dasharray:100;stroke-dashoffset:100}
+    .ribbon-copy{position:absolute;top:clamp(2rem,7vw,5rem);right:clamp(1.2rem,7vw,7rem);text-align:right;opacity:0;pointer-events:none}
+    .ribbon-copy span{display:block;color:#0050f2;font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem}
+    .ribbon-copy strong{display:block;color:#070b1a;font-size:clamp(1.8rem,4.5vw,3.6rem);line-height:1.05;letter-spacing:-.03em}
+    @media (max-width:720px){.scroll-ribbon{height:330px}.ribbon-ghost,.ribbon-path{stroke-width:30}.ribbon-copy{top:1.6rem;right:1.2rem;max-width:70%}}
+  </style>
 </head>
 <body>
   <header class="header">
@@ -187,8 +198,8 @@
           <stop offset="1" stop-color="#1a8cff"></stop>
         </linearGradient>
       </defs>
-      <path class="ribbon-ghost" d="M -40 80 C 170 10, 370 35, 392 140 C 408 220, 305 262, 238 218 C 176 178, 205 102, 288 112 C 425 128, 525 305, 725 335 C 925 365, 1025 250, 1185 302 C 1325 347, 1405 432, 1485 478"></path>
-      <path class="ribbon-path" pathLength="100" d="M -40 80 C 170 10, 370 35, 392 140 C 408 220, 305 262, 238 218 C 176 178, 205 102, 288 112 C 425 128, 525 305, 725 335 C 925 365, 1025 250, 1185 302 C 1325 347, 1405 432, 1485 478"></path>
+      <path class="ribbon-ghost" fill="none" stroke="rgba(0,80,242,0.07)" stroke-width="44" stroke-linecap="round" d="M -40 80 C 170 10, 370 35, 392 140 C 408 220, 305 262, 238 218 C 176 178, 205 102, 288 112 C 425 128, 525 305, 725 335 C 925 365, 1025 250, 1185 302 C 1325 347, 1405 432, 1485 478"></path>
+      <path class="ribbon-path" fill="none" stroke="url(#ribbonGrad)" stroke-width="44" stroke-linecap="round" pathLength="100" d="M -40 80 C 170 10, 370 35, 392 140 C 408 220, 305 262, 238 218 C 176 178, 205 102, 288 112 C 425 128, 525 305, 725 335 C 925 365, 1025 250, 1185 302 C 1325 347, 1405 432, 1485 478"></path>
     </svg>
     <div class="ribbon-copy"><span>Adzora</span><strong>Let&rsquo;s grow your brand</strong></div>
   </section>
@@ -216,9 +227,9 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <script src="js/config.js"></script>
-  <script src="js/db.js"></script>
-  <script src="js/ui.js"></script>
-  <script src="js/home.js"></script>
+  <script src="js/config.js?v=20261209b"></script>
+  <script src="js/db.js?v=20261209b"></script>
+  <script src="js/ui.js?v=20261209b"></script>
+  <script src="js/home.js?v=20261209b"></script>
 </body>
 </html>
