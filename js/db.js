@@ -65,6 +65,7 @@
 
       async getServices(all = false) {
         const s = (await list(col("services"))).sort(byOrder);
+        if (!s.length && !all) return (window.DEFAULT_SERVICES || []).map((x, i) => ({ id: "default-" + i, ...x }));
         return all ? s : s.filter((x) => x.active !== false);
       },
       async saveService(s) {
