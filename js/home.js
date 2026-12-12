@@ -179,18 +179,21 @@
 (function () {
   const listEl = document.getElementById("reviewsList");
   const summaryEl = document.getElementById("reviewSummary");
-  const btn = document.getElementById("writeReview");
-  if (!listEl || !btn || !window.DB) return;
+  const btns = document.querySelectorAll(".write-review-btn");
+  if (!listEl || !btns.length || !window.DB) return;
   const esc = window.UI.esc;
   const stars = (n) => "★".repeat(n) + "☆".repeat(5 - n);
 
   async function render() {
     let reviews = [];
     try { reviews = await DB.getReviews(); } catch (e) { console.error(e); }
-    if (!reviews.length) { listEl.innerHTML = ""; return; }
+    if (!reviews.length) { listEl.innerHTML = `<div class="empty" style="grid-column:1/-1;text-align:center">No reviews yet — be the first to write one.</div>`; return; }
     const avg = reviews.reduce((a, r) => a + (r.stars || 0), 0) / reviews.length;
-    if (summaryEl) summaryEl.textContent = `${stars(Math.round(avg))} ${avg.toFixed(1)} from ${reviews.length} review${reviews.length === 1 ? "" : "s"}`;
-    listEl.innerHTML = reviews.slice(0, 6).map((r) => `
+    const summaryText = `${stars(Math.round(avg))} ${avg.toFixed(1)} from ${reviews.length} review${reviews.length === 1 ? "" : "s"}`;
+    if (summaryEl) summaryEl.textContent = summaryText;
+    const sectionSummary = document.getElementById("reviewsSummary");
+    if (sectionSummary) sectionSummary.textContent = summaryText;
+    listEl.innerHTML = reviews.map((r) => `
       <div class="card review-card">
         <div class="review-stars">${stars(Math.max(1, Math.min(5, r.stars || 5)))}</div>
         <p class="review-text">“${esc(r.text)}”</p>
@@ -199,7 +202,7 @@
   }
   render();
 
-  btn.addEventListener("click", () => {
+  btns.forEach((btn) => btn.addEventListener("click", () => {
     let picked = 5;
     const m = UI.modal(`
       <h3 style="margin-top:0">Write a review</h3>
@@ -232,5 +235,5 @@
         UI.toast("Could not submit. Please try again.", "err");
       }
     });
-  });
+    }));
 })();

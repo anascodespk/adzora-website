@@ -350,11 +350,23 @@
         <span class="pill">Contact</span>
         <h2>Talk to us directly</h2>
       </div>
-      <div class="contact-grid" id="reviews">
+      <div class="contact-grid">
         <div class="card contact-card"><div class="service-icon" data-icon="whatsapp" data-size="28"></div><h3>WhatsApp</h3><p class="muted">Fastest way to reach us</p><a id="cWa" class="btn btn-wa" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
         <div class="card contact-card"><div class="service-icon" data-icon="mail" data-size="28"></div><h3>Email</h3><p class="muted" id="cEmailText"></p><a id="cEmail" class="btn btn-outline">Send email</a></div>
         <div class="card contact-card"><div class="service-icon" data-icon="phone" data-size="28"></div><h3>Phone</h3><p class="muted" id="cPhoneText"></p><a id="cPhone" class="btn btn-outline">Call now</a></div>
-        <div class="card contact-card"><div class="service-icon" data-icon="star" data-size="28"></div><h3>Reviews</h3><p class="muted" id="reviewSummary">Worked with us? Tell others how it went.</p><button id="writeReview" class="btn btn-primary" type="button">Write a review</button></div>
+        <div class="card contact-card"><div class="service-icon" data-icon="star" data-size="28"></div><h3>Reviews</h3><p class="muted" id="reviewSummary">Worked with us? Tell others how it went.</p><button class="btn btn-primary write-review-btn" type="button">Write a review</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="container">
+      <div class="section-head">
+        <span class="pill">Reviews</span>
+        <h2>What our customers say</h2>
+        <p class="muted" id="reviewsSummary">Real reviews from Adzora customers.</p>
+        <button class="btn btn-primary write-review-btn" type="button" style="margin-top:1rem">Write a review</button>
       </div>
       <div id="reviewsList" class="reviews-grid"></div>
     </div>
@@ -402,6 +414,6 @@
   <script src="js/config.js?v=20261212d"></script>
   <script src="js/db.js?v=20261212e"></script>
   <script src="js/ui.js?v=20261209d"></script>
-  <script src="js/home.js?v=20261212e"></script>
+  <script src="js/home.js?v=20261212f"></script>
 </body>
 </html>
