@@ -327,3 +327,6 @@ ul.tick li::before { content: "\2713"; position: absolute; left: 0; color: var(-
 .ads-table td b { color: var(--primary); }
 @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } .ads-table { font-size: 0.88rem; } .ads-table th, .ads-table td { padding: 0.7rem 0.6rem; } }
+
+.book-btn { margin-top: 1rem; justify-content: center; }
+.plan-card .price-rows { flex: 1; }
