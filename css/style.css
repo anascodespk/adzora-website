@@ -344,3 +344,25 @@ ul.tick li::before { content: "\2713"; position: absolute; left: 0; color: var(-
 .star-btn.on { color: #f5a623; }
 @media (max-width: 1024px) { .reviews-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .reviews-grid { grid-template-columns: 1fr; } }
+
+/* Glass / liquid hero */
+.glass-hero { position: relative; overflow: hidden; background: #070b1a; color: #fff; text-align: center; padding: 4.2rem 0 4.5rem; }
+.glass-hero .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .75; animation: blob-drift 14s ease-in-out infinite alternate; pointer-events: none; }
+.glass-hero .b1 { width: 520px; height: 520px; background: #0050f2; top: -220px; left: -140px; }
+.glass-hero .b2 { width: 460px; height: 460px; background: #7b2ff7; top: -160px; right: -120px; animation-delay: -4s; }
+.glass-hero .b3 { width: 380px; height: 380px; background: #00c2ff; bottom: -240px; left: 38%; animation-delay: -8s; opacity: .55; }
+@keyframes blob-drift { from { transform: translate(0,0) scale(1); } to { transform: translate(70px,50px) scale(1.18); } }
+.glass-card { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); border-radius: 28px; padding: 3rem 2.5rem; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 24px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.35); animation: glass-rise .9s ease both; }
+@keyframes glass-rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+.glass-pill { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); color: #fff; }
+.glass-hero h1 { color: #fff; font-size: 3rem; line-height: 1.14; margin: 1.2rem 0; }
+.glass-hero h1 em { font-style: normal; background: linear-gradient(90deg,#4da3ff,#b18cff,#4dd8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.glass-sub { color: rgba(255,255,255,.85); font-size: 1.12rem; max-width: 640px; margin: 0 auto 2rem; }
+.glass-cta { justify-content: center; }
+.btn-glass { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.35); color: #fff; backdrop-filter: blur(10px); }
+.btn-glass:hover { background: rgba(255,255,255,.2); }
+.glass-stats { display: flex; justify-content: center; gap: 2.6rem; margin-top: 2.4rem; flex-wrap: wrap; }
+.glass-stats b { font-size: 1.3rem; display: block; }
+.glass-stats span { color: rgba(255,255,255,.7); font-size: .85rem; }
+@media (max-width: 700px) { .glass-hero h1 { font-size: 2rem; } .glass-card { padding: 2rem 1.2rem; } }
+@media (prefers-reduced-motion: reduce) { .glass-hero .blob, .glass-card { animation: none; } }
