@@ -366,3 +366,8 @@ ul.tick li::before { content: "\2713"; position: absolute; left: 0; color: var(-
 .glass-stats span { color: rgba(255,255,255,.7); font-size: .85rem; }
 @media (max-width: 700px) { .glass-hero h1 { font-size: 2rem; } .glass-card { padding: 2rem 1.2rem; } }
 @media (prefers-reduced-motion: reduce) { .glass-hero .blob, .glass-card { animation: none; } }
+
+.brands-strip { background: #070b1a; padding: 0 0 4rem; text-align: center; }
+.brands-title { letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.65); font-weight: 700; font-size: .8rem; margin: 0 0 1rem; }
+.logos-card { max-width: 980px; margin: 0 auto; background: rgba(255,255,255,.96); border-radius: 24px; padding: 1.2rem; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.logos-card img { width: 100%; height: auto; display: block; border-radius: 14px; }
