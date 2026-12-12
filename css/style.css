@@ -127,7 +127,7 @@ textarea { min-height: 110px; resize: vertical; }
 .form-note { font-size: 0.88rem; color: var(--muted); margin-top: 0.8rem; }
 
 /* ---------- Contact / footer ---------- */
-.contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.contact-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
 .contact-card { text-align: center; }
 .contact-card .service-icon { margin: 0 auto 1rem; }
 .footer { background: var(--ink); color: #cbd5e1; padding: 2.5rem 0; }
@@ -333,3 +333,14 @@ ul.tick li::before { content: "\2713"; position: absolute; left: 0; color: var(-
 
 .offer-detail { font-size: 0.92rem; color: var(--muted); margin-top: 0.6rem; }
 .service-card .btn { justify-content: center; }
+
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.5rem; }
+.review-card { text-align: left; }
+.review-stars { color: #f5a623; font-size: 1.1rem; letter-spacing: 0.15em; }
+.review-text { margin: 0.5rem 0; }
+.review-name { color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+.star-row { display: flex; gap: 0.35rem; margin: 0.4rem 0 1rem; }
+.star-btn { background: none; border: none; cursor: pointer; font-size: 2rem; line-height: 1; color: #d5dce6; padding: 0; }
+.star-btn.on { color: #f5a623; }
+@media (max-width: 1024px) { .reviews-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .reviews-grid { grid-template-columns: 1fr; } }

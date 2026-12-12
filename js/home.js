@@ -174,3 +174,63 @@
   }, { threshold: 0.12 });
   els.forEach(function (el) { io.observe(el); });
 })();
+
+/* Customer reviews: star rating + one line, shown under Contact. */
+(function () {
+  const listEl = document.getElementById("reviewsList");
+  const summaryEl = document.getElementById("reviewSummary");
+  const btn = document.getElementById("writeReview");
+  if (!listEl || !btn || !window.DB) return;
+  const esc = window.UI.esc;
+  const stars = (n) => "★".repeat(n) + "☆".repeat(5 - n);
+
+  async function render() {
+    let reviews = [];
+    try { reviews = await DB.getReviews(); } catch (e) { console.error(e); }
+    if (!reviews.length) { listEl.innerHTML = ""; return; }
+    const avg = reviews.reduce((a, r) => a + (r.stars || 0), 0) / reviews.length;
+    if (summaryEl) summaryEl.textContent = `${stars(Math.round(avg))} ${avg.toFixed(1)} from ${reviews.length} review${reviews.length === 1 ? "" : "s"}`;
+    listEl.innerHTML = reviews.slice(0, 6).map((r) => `
+      <div class="card review-card">
+        <div class="review-stars">${stars(Math.max(1, Math.min(5, r.stars || 5)))}</div>
+        <p class="review-text">“${esc(r.text)}”</p>
+        <div class="review-name">— ${esc(r.name)}</div>
+      </div>`).join("");
+  }
+  render();
+
+  btn.addEventListener("click", () => {
+    let picked = 5;
+    const m = UI.modal(`
+      <h3 style="margin-top:0">Write a review</h3>
+      <label>Your name</label>
+      <input id="rvName" maxlength="60" placeholder="e.g. Ahmed Raza" style="width:100%;margin:0.35rem 0 0.9rem" />
+      <label>Your rating</label>
+      <div class="star-row" id="rvStars">${[1,2,3,4,5].map((n) => `<button type="button" class="star-btn on" data-star="${n}" aria-label="${n} stars">★</button>`).join("")}</div>
+      <label>One line about your experience</label>
+      <input id="rvText" maxlength="200" placeholder="e.g. Great service, our sales grew in one month!" style="width:100%;margin:0.35rem 0 1rem" />
+      <button id="rvSubmit" class="btn btn-primary" type="button" style="width:100%;justify-content:center">Submit review</button>`);
+    const paint = () => m.el.querySelectorAll(".star-btn").forEach((s) => s.classList.toggle("on", +s.dataset.star <= picked));
+    m.el.querySelector("#rvStars").addEventListener("click", (e) => {
+      const n = e.target.closest("[data-star]")?.dataset.star;
+      if (n) { picked = +n; paint(); }
+    });
+    m.el.querySelector("#rvSubmit").addEventListener("click", async () => {
+      const name = m.el.querySelector("#rvName").value.trim();
+      const text = m.el.querySelector("#rvText").value.trim();
+      if (!name || !text) { UI.toast("Please add your name and one line.", "err"); return; }
+      const submit = m.el.querySelector("#rvSubmit");
+      submit.disabled = true; submit.textContent = "Submitting...";
+      try {
+        await DB.addReview({ name, text, stars: picked });
+        m.close();
+        UI.toast("Thank you! Your review is live.");
+        render();
+      } catch (e) {
+        console.error(e);
+        submit.disabled = false; submit.textContent = "Submit review";
+        UI.toast("Could not submit. Please try again.", "err");
+      }
+    });
+  });
+})();

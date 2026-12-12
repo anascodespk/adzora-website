@@ -96,6 +96,10 @@
         else await col("invoices").add(clean({ ...data, createdAt: Date.now() }));
       },
       deleteInvoice: (id) => col("invoices").doc(id).delete(),
+
+      async addReview(r) { await col("reviews").add(clean({ ...r, createdAt: Date.now() })); },
+      getReviews: async () => (await list(col("reviews"))).sort(byNewest),
+      deleteReview: (id) => col("reviews").doc(id).delete(),
     };
   }
 
@@ -167,6 +171,9 @@
       getMyInvoices: async (u) => wait(load().invoices.filter((i) => i.uid === u.uid || i.email === u.email).sort(byNewest)),
       async saveInvoice(inv) { const d = load(); upsert(d.invoices, inv); save(d); },
       async deleteInvoice(id) { const d = load(); d.invoices = d.invoices.filter((x) => x.id !== id); save(d); },
+      async addReview(r) { const d = load(); d.reviews = d.reviews || []; d.reviews.push({ ...r, id: uid(), createdAt: Date.now() }); save(d); return wait(); },
+      getReviews: async () => wait((load().reviews || []).slice().sort(byNewest)),
+      async deleteReview(id) { const d = load(); d.reviews = (d.reviews || []).filter((x) => x.id !== id); save(d); },
       resetDemo() { localStorage.removeItem(KEY); },
     };
   }

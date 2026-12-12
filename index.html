@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261212c" />
+  <link rel="stylesheet" href="css/style.css?v=20261212e" />
   <style>
     .scroll-ribbon{position:relative;height:clamp(320px,42vw,520px);overflow:hidden;background:linear-gradient(180deg,#ffffff 0%,#eef4ff 100%)}
     .ribbon-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -353,7 +353,9 @@
         <div class="card contact-card"><div class="service-icon" data-icon="whatsapp" data-size="28"></div><h3>WhatsApp</h3><p class="muted">Fastest way to reach us</p><a id="cWa" class="btn btn-wa" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
         <div class="card contact-card"><div class="service-icon" data-icon="mail" data-size="28"></div><h3>Email</h3><p class="muted" id="cEmailText"></p><a id="cEmail" class="btn btn-outline">Send email</a></div>
         <div class="card contact-card"><div class="service-icon" data-icon="phone" data-size="28"></div><h3>Phone</h3><p class="muted" id="cPhoneText"></p><a id="cPhone" class="btn btn-outline">Call now</a></div>
+        <div class="card contact-card"><div class="service-icon" data-icon="star" data-size="28"></div><h3>Reviews</h3><p class="muted" id="reviewSummary">Worked with us? Tell others how it went.</p><button id="writeReview" class="btn btn-primary" type="button">Write a review</button></div>
       </div>
+      <div id="reviewsList" class="reviews-grid"></div>
     </div>
   </section>
 
@@ -397,8 +399,8 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="js/config.js?v=20261212d"></script>
-  <script src="js/db.js?v=20261209d"></script>
+  <script src="js/db.js?v=20261212e"></script>
   <script src="js/ui.js?v=20261209d"></script>
-  <script src="js/home.js?v=20261212c"></script>
+  <script src="js/home.js?v=20261212e"></script>
 </body>
 </html>
