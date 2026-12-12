@@ -45,6 +45,15 @@
     if (id) select.value = id;
   });
 
+  // Pricing plan buttons: preselect Custom package + prefill the message
+  document.querySelectorAll("[data-plan]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      select.value = "custom";
+      const msg = document.getElementById("fMessage");
+      msg.value = `I want the ${btn.dataset.plan}. Please share the next steps.`;
+    });
+  });
+
   // Prefill when logged in
   const user = await DB.currentUser();
   if (user && !user.isAdmin) {

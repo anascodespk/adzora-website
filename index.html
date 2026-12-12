@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261209d" />
+  <link rel="stylesheet" href="css/style.css?v=20261212a" />
   <style>
     .scroll-ribbon{position:relative;height:clamp(320px,42vw,520px);overflow:hidden;background:linear-gradient(180deg,#ffffff 0%,#eef4ff 100%)}
     .ribbon-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -44,6 +44,7 @@
       <nav class="nav-links">
         <a href="#about">About</a>
         <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
         <a href="#how">How it works</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
@@ -111,8 +112,147 @@
     </div>
   </section>
 
+  <!-- PRICING (price list, approved by Sir Anas 2026-12-12) -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <span class="pill">Pricing plans</span>
+      <h2>Monthly growth plans</h2>
+      <p class="muted">Choose the plan that fits your stage. Every plan includes clear reporting and direct WhatsApp support.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card plan-card">
+        <div class="plan-level">Beginner level</div>
+        <h3>Starter Plan</h3>
+        <div class="plan-price">PKR 20,000</div><div class="plan-per">per month</div>
+        <div class="plan-best"><b>Best for:</b> New startups &amp; small businesses</div>
+        <ul class="tick">
+          <li>Social media management (2 platforms)</li>
+          <li>12 designed posts / month</li>
+          <li>Basic graphic designing</li>
+          <li>Page &amp; profile optimization</li>
+          <li>Monthly performance report</li>
+        </ul>
+        <a class="btn btn-outline btn-block" href="#apply" data-plan="Starter Plan (PKR 20,000/month)">Choose Starter</a>
+      </div>
+      <div class="card plan-card pop">
+        <div class="plan-badge">MOST POPULAR</div>
+        <div class="plan-level">Mid level</div>
+        <h3>Growth Plan</h3>
+        <div class="plan-price">PKR 40,000–60,000</div><div class="plan-per">per month</div>
+        <div class="plan-best"><b>Best for:</b> Growing brands</div>
+        <ul class="tick">
+          <li>Social media management (3 platforms)</li>
+          <li>20–25 posts / month (high-quality designs)</li>
+          <li>Brand colour + theme setup</li>
+          <li>Basic branding guidelines</li>
+          <li>Meta Ads management*</li>
+          <li>Caption writing + hashtags</li>
+          <li>Bi-weekly reports</li>
+        </ul>
+        <a class="btn btn-primary btn-block" href="#apply" data-plan="Growth Plan (PKR 40,000-60,000/month)">Choose Growth</a>
+      </div>
+      <div class="card plan-card">
+        <div class="plan-level">Advanced level</div>
+        <h3>Premium Plan</h3>
+        <div class="plan-price">PKR 80,000–120,000</div><div class="plan-per">per month</div>
+        <div class="plan-best"><b>Best for:</b> Scaling brands &amp; eCommerce</div>
+        <ul class="tick">
+          <li>Full social media handling (all platforms)</li>
+          <li>30+ premium posts + reels</li>
+          <li>Complete brand identity design</li>
+          <li>Advanced Meta Ads strategy + scaling*</li>
+          <li>Google Ads management*</li>
+          <li>TikTok Ads management*</li>
+          <li>Competitor analysis</li>
+          <li>Weekly reports + strategy calls</li>
+        </ul>
+        <a class="btn btn-outline btn-block" href="#apply" data-plan="Premium Plan (PKR 80,000-120,000/month)">Choose Premium</a>
+      </div>
+    </div>
+    <div class="price-note"><b>Please note:</b> *Advertising budget (ad spend) is separate and paid directly to the ad platform. Final price within a range depends on platforms, content volume and scope — confirmed before work begins. Need something different? Ask us for a custom package.</div>
+  </div>
+</section>
+
+<section class="section-soft" id="custom-services">
+  <div class="container">
+    <div class="section-head">
+      <span class="pill">Custom services</span>
+      <h2>Separate services pricing</h2>
+      <p class="muted">Pick only what you need, or add any of these to a monthly plan.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card plan-card"><h3>Social Media Management Only</h3>
+        <ul class="price-rows"><li><span>Basic</span><b>PKR 15,000 / month</b></li>
+        <li><span>Advanced</span><b>PKR 35,000–70,000 / month</b></li></ul></div>
+      <div class="card plan-card"><h3>Graphic Designing</h3>
+        <ul class="price-rows"><li><span>Logo design</span><b>PKR 5,000–15,000</b></li>
+        <li><span>Social media post</span><b>PKR 500–1,500 / post</b></li>
+        <li><span>Complete brand identity</span><b>PKR 20,000–50,000</b></li></ul></div>
+      <div class="card plan-card"><h3>CSR — Customer Support</h3>
+        <ul class="price-rows"><li><span>Per month</span><b>PKR 25,000–50,000</b></li></ul>
+        <p class="muted">Includes inbox handling, order management and customer replies.</p></div>
+      <div class="card plan-card"><h3>Logistics Handling</h3>
+        <ul class="price-rows"><li><span>Per order / monthly</span><b>PKR 5,000–20,000</b></li></ul>
+        <p class="muted">Final price depends on order volume.</p></div>
+    </div>
+
+    <div class="subhead"><span class="pill">Paid ads</span><h2>Paid ads management</h2>
+    <p class="muted">One-time setup, then monthly management. Ad spend is always separate.</p></div>
+    <div class="table-wrap ads-wrap"><table class="ads-table">
+      <tr><th>Platform</th><th>Setup fee (one-time)</th><th>Monthly management</th></tr>
+      <tr><td><b>Meta Ads</b> (Facebook &amp; Instagram)</td><td>PKR 10,000</td><td><b>PKR 15,000–40,000</b></td></tr>
+      <tr><td><b>Google Ads</b></td><td>PKR 15,000</td><td><b>PKR 20,000–50,000</b></td></tr>
+      <tr><td><b>TikTok Ads</b></td><td>PKR 10,000</td><td><b>PKR 15,000–35,000</b></td></tr>
+    </table></div>
+
+    <div class="subhead"><span class="pill">Content</span><h2>Product shoot</h2></div>
+    <div class="grid-2">
+      <div class="card plan-card"><h3>Small Product Shoot</h3>
+        <ul class="price-rows"><li><span>Per session</span><b>PKR 5,000–15,000</b></li></ul></div>
+      <div class="card plan-card"><h3>Model Shoot</h3>
+        <ul class="price-rows"><li><span>Per shoot</span><b>PKR 20,000–80,000</b></li></ul>
+        <p class="muted">Depends on model, location and outfits.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="shopify">
+  <div class="container">
+    <div class="section-head">
+      <span class="pill">eCommerce</span>
+      <h2>Shopify store creation</h2>
+      <p class="muted">A ready-to-sell online store, set up and designed for your brand.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card plan-card"><h3>Basic Store</h3>
+        <div class="plan-price">PKR 25,000</div><div class="plan-per">one-time</div>
+        <ul class="tick"><li>Theme setup</li><li>5–10 products</li><li>Basic design</li></ul>
+        <a class="btn btn-outline btn-block" href="#apply" data-plan="Basic Shopify Store (PKR 25,000 one-time)">Choose Basic</a></div>
+      <div class="card plan-card pop"><div class="plan-badge">MOST POPULAR</div><h3>Standard Store</h3>
+        <div class="plan-price">PKR 50,000–80,000</div><div class="plan-per">one-time</div>
+        <ul class="tick"><li>Premium design</li><li>20–50 products</li><li>Payment + shipping setup</li></ul>
+        <a class="btn btn-primary btn-block" href="#apply" data-plan="Standard Shopify Store (PKR 50,000-80,000 one-time)">Choose Standard</a></div>
+      <div class="card plan-card"><h3>Advanced Store</h3>
+        <div class="plan-price">PKR 100,000–200,000</div><div class="plan-per">one-time</div>
+        <ul class="tick"><li>Custom design</li><li>Conversion optimized</li><li>Apps integration</li><li>Full branding</li></ul>
+        <a class="btn btn-outline btn-block" href="#apply" data-plan="Advanced Shopify Store (PKR 100,000-200,000 one-time)">Choose Advanced</a></div>
+    </div>
+
+    <div class="subhead"><span class="pill">Extras</span><h2>Add-on services</h2></div>
+    <div class="card plan-card">
+      <ul class="price-rows">
+        <li><span>Extra post</span><b>PKR 500–1,000</b></li>
+        <li><span>Reel editing</span><b>PKR 1,000–3,000</b></li>
+        <li><span>Influencer marketing</span><b>Custom pricing</b></li>
+      </ul>
+    </div>
+    <div class="price-note"><b>How pricing works:</b> ranges depend on scope, platforms and volume. We confirm the exact price before starting — no hidden charges. Custom packages are available on request.</div>
+  </div>
+</section>
+
   <!-- HOW IT WORKS -->
-  <section id="how">
+  <section id="how" class="section-soft">
     <div class="container">
       <div class="section-head">
         <span class="pill">Simple process</span>
@@ -128,7 +268,7 @@
   </section>
 
   <!-- FAQ -->
-  <section id="faq" class="section-soft">
+  <section id="faq">
     <div class="container faq-wrap">
       <div class="section-head">
         <span class="pill">FAQ</span>
@@ -230,6 +370,6 @@
   <script src="js/config.js?v=20261209d"></script>
   <script src="js/db.js?v=20261209d"></script>
   <script src="js/ui.js?v=20261209d"></script>
-  <script src="js/home.js?v=20261209d"></script>
+  <script src="js/home.js?v=20261212a"></script>
 </body>
 </html>
