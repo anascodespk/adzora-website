@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261212b" />
+  <link rel="stylesheet" href="css/style.css?v=20261212c" />
   <style>
     .scroll-ribbon{position:relative;height:clamp(320px,42vw,520px);overflow:hidden;background:linear-gradient(180deg,#ffffff 0%,#eef4ff 100%)}
     .ribbon-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -43,7 +43,7 @@
       <a href="index.html" class="logo" data-logo></a>
       <nav class="nav-links">
         <a href="#about">About</a>
-        <a href="#services">Services</a>
+        <a href="#custom-services">Services</a>
         <a href="#pricing">Pricing</a>
         <a href="#how">How it works</a>
         <a href="#faq">FAQ</a>
@@ -96,19 +96,6 @@
         <div class="value"><span class="value-ico" data-icon="shield"></span><div><h3>Honest and transparent</h3><p class="muted">Clear prices, clear scope and no hidden charges.</p></div></div>
         <div class="value"><span class="value-ico" data-icon="track"></span><div><h3>Always in the loop</h3><p class="muted">Requests, updates and invoices live in your client account.</p></div></div>
       </div>
-    </div>
-  </section>
-
-  <!-- SERVICES -->
-  <section id="services" class="section-soft">
-    <div class="container">
-      <div class="section-head">
-        <span class="pill">Services and pricing</span>
-        <h2>What we can do for you</h2>
-        <p class="muted">Pick a service and apply in under a minute. Need something custom? Just tell us in the form.</p>
-      </div>
-      <div class="grid-3" id="servicesGrid"><div class="empty">Loading services...</div></div>
-      <p class="center muted services-note">Not sure which service fits your business? <a id="svcWa" target="_blank" rel="noopener">Talk to us on WhatsApp</a> and we will suggest the right plan.</p>
     </div>
   </section>
 
@@ -181,20 +168,37 @@
       <h2>Separate services pricing</h2>
       <p class="muted">Pick only what you need, or add any of these to a monthly plan.</p>
     </div>
-    <div class="grid-2">
-      <div class="card plan-card"><h3>Social Media Management Only</h3>
-        <ul class="price-rows"><li><span>Basic</span><b>PKR 15,000 / month</b></li>
-        <li><span>Advanced</span><b>PKR 35,000–70,000 / month</b></li></ul><a class="btn btn-outline book-btn" href="#apply" data-plan="Social Media Management Only (Basic PKR 15,000/month, Advanced PKR 35,000-70,000/month)">Book this service</a></div>
-      <div class="card plan-card"><h3>Graphic Designing</h3>
-        <ul class="price-rows"><li><span>Logo design</span><b>PKR 5,000–15,000</b></li>
-        <li><span>Social media post</span><b>PKR 500–1,500 / post</b></li>
-        <li><span>Complete brand identity</span><b>PKR 20,000–50,000</b></li></ul><a class="btn btn-outline book-btn" href="#apply" data-plan="Graphic Designing">Book this service</a></div>
-      <div class="card plan-card"><h3>CSR — Customer Support</h3>
-        <ul class="price-rows"><li><span>Per month</span><b>PKR 25,000–50,000</b></li></ul>
-        <p class="muted">Includes inbox handling, order management and customer replies.</p><a class="btn btn-outline book-btn" href="#apply" data-plan="CSR - Customer Support (PKR 25,000-50,000/month)">Book this service</a></div>
-      <div class="card plan-card"><h3>Logistics Handling</h3>
-        <ul class="price-rows"><li><span>Per order / monthly</span><b>PKR 5,000–20,000</b></li></ul>
-        <p class="muted">Final price depends on order volume.</p><a class="btn btn-outline book-btn" href="#apply" data-plan="Logistics Handling (PKR 5,000-20,000)">Book this service</a></div>
+    <div class="grid-3">
+      <div class="card service-card"><div class="service-icon" data-icon="social" data-size="28"></div><h3>Social Media Management Only</h3>
+        <p>Content calendar, post design, captions and community management for your pages.</p>
+        <div class="offer-detail">Basic PKR 15,000/month · Advanced PKR 35,000–70,000/month</div>
+        <div class="price">PKR 15,000 <small>/ month starting</small></div>
+        <a class="btn btn-outline" href="#apply" data-plan="Social Media Management Only (Basic PKR 15,000/month, Advanced PKR 35,000-70,000/month)">Book this service</a></div>
+      <div class="card service-card"><div class="service-icon" data-icon="design" data-size="28"></div><h3>Graphic Designing</h3>
+        <p>Logos, social media posts and complete brand identity that makes your brand look professional.</p>
+        <div class="offer-detail">Logo PKR 5,000–15,000 · Post PKR 500–1,500 · Brand identity PKR 20,000–50,000</div>
+        <div class="price">PKR 500 <small>/ post starting</small></div>
+        <a class="btn btn-outline" href="#apply" data-plan="Graphic Designing">Book this service</a></div>
+      <div class="card service-card"><div class="service-icon" data-icon="chat" data-size="28"></div><h3>CSR — Customer Support</h3>
+        <p>Inbox handling, order management and customer replies, so no customer waits.</p>
+        <div class="offer-detail">Full monthly support for your business</div>
+        <div class="price">PKR 25,000–50,000 <small>/ month</small></div>
+        <a class="btn btn-outline" href="#apply" data-plan="CSR - Customer Support (PKR 25,000-50,000/month)">Book this service</a></div>
+      <div class="card service-card"><div class="service-icon" data-icon="track" data-size="28"></div><h3>Logistics Handling</h3>
+        <p>Order dispatch and delivery coordination handled for you, per order or monthly.</p>
+        <div class="offer-detail">Final price depends on order volume</div>
+        <div class="price">PKR 5,000–20,000 <small>per order / monthly</small></div>
+        <a class="btn btn-outline" href="#apply" data-plan="Logistics Handling (PKR 5,000-20,000)">Book this service</a></div>
+      <div class="card service-card"><div class="service-icon" data-icon="target" data-size="28"></div><h3>Small Product Shoot</h3>
+        <p>Clean, attractive product photos for your posts, ads and online store.</p>
+        <div class="offer-detail">Per session, ready to post</div>
+        <div class="price">PKR 5,000–15,000 <small>/ session</small></div>
+        <a class="btn btn-outline" href="#apply" data-plan="Small Product Shoot (PKR 5,000-15,000 per session)">Book this service</a></div>
+      <div class="card service-card"><div class="service-icon" data-icon="star" data-size="28"></div><h3>Model Shoot</h3>
+        <p>Professional model shoots for clothing and product brands.</p>
+        <div class="offer-detail">Depends on model, location and outfits</div>
+        <div class="price">PKR 20,000–80,000 <small>/ shoot</small></div>
+        <a class="btn btn-outline" href="#apply" data-plan="Model Shoot (PKR 20,000-80,000 per shoot)">Book this service</a></div>
     </div>
 
     <div class="subhead"><span class="pill">Paid ads</span><h2>Paid ads management</h2>
@@ -206,16 +210,7 @@
       <tr><td><b>TikTok Ads</b></td><td>PKR 10,000</td><td><b>PKR 15,000–35,000</b></td><td><a class="btn btn-primary btn-sm" href="#apply" data-plan="TikTok Ads management">Book</a></td></tr>
     </table></div>
 
-    <div class="subhead"><span class="pill">Content</span><h2>Product shoot</h2></div>
-    <div class="grid-2">
-      <div class="card plan-card"><h3>Small Product Shoot</h3>
-        <ul class="price-rows"><li><span>Per session</span><b>PKR 5,000–15,000</b></li></ul><a class="btn btn-outline book-btn" href="#apply" data-plan="Small Product Shoot (PKR 5,000-15,000 per session)">Book this service</a></div>
-      <div class="card plan-card"><h3>Model Shoot</h3>
-        <ul class="price-rows"><li><span>Per shoot</span><b>PKR 20,000–80,000</b></li></ul>
-        <p class="muted">Depends on model, location and outfits.</p><a class="btn btn-outline book-btn" href="#apply" data-plan="Model Shoot (PKR 20,000-80,000 per shoot)">Book this service</a></div>
-    </div>
-  </div>
-</section>
+    </section>
 
 <section id="shopify">
   <div class="container">
@@ -252,8 +247,41 @@
   </div>
 </section>
 
+  <!-- WEB DEVELOPMENT PRICING -->
+  <section id="web-development" class="section-soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="pill">Web development</span>
+        <h2>Website development pricing</h2>
+        <p class="muted">Fast, mobile-friendly websites that turn visitors into customers — with direct WhatsApp support.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card plan-card"><h3>Landing Page</h3>
+          <div class="plan-price">PKR 25,000</div><div class="plan-per">one-time</div>
+          <ul class="tick"><li>1-page website</li><li>Mobile-friendly design</li><li>WhatsApp chat button</li><li>Contact form</li><li>Social media links</li></ul>
+          <a class="btn btn-outline" href="#apply" data-plan="Landing Page website (PKR 25,000 one-time)">Book this service</a></div>
+        <div class="card plan-card pop"><div class="plan-badge">MOST POPULAR · 30% OFF</div><h3>Business Website</h3>
+          <div class="plan-price">PKR 42,000–70,000</div><div class="plan-per"><s>PKR 60,000–100,000</s> · one-time · 30% discount applied</div>
+          <ul class="tick"><li>5–10 pages (Home, About, Services, Contact)</li><li>Services + gallery sections</li><li>Google Maps location</li><li>Basic SEO setup</li><li>Contact / inquiry form</li><li>WhatsApp chat button</li></ul>
+          <a class="btn btn-primary" href="#apply" data-plan="Business Website (PKR 42,000-70,000 one-time, 30% discount applied)">Book this service</a></div>
+        <div class="card plan-card"><h3>Custom Website / Web App</h3>
+          <div class="plan-price">PKR 120,000–250,000</div><div class="plan-per">one-time</div>
+          <ul class="tick"><li>Custom design + features</li><li>Login / client dashboard</li><li>Database (records, bookings, invoices)</li><li>Admin panel</li><li>Built for your exact workflow</li></ul>
+          <a class="btn btn-outline" href="#apply" data-plan="Custom Website / Web App (PKR 120,000-250,000 one-time)">Book this service</a></div>
+      </div>
+      <div class="card plan-card" style="margin-top:1.5rem"><h3>Website add-ons</h3>
+        <ul class="price-rows">
+          <li><span>Website maintenance &amp; updates</span><b>PKR 10,000–25,000 / month</b></li>
+          <li><span>Extra page</span><b>PKR 5,000–10,000</b></li>
+          <li><span>Domain &amp; hosting setup</span><b>At actual cost</b></li>
+        </ul>
+        <a class="btn btn-outline book-btn" href="#apply" data-plan="Website add-ons (maintenance / extra page / domain and hosting)">Book an add-on</a></div>
+      <div class="price-note"><b>Please note:</b> Final price depends on pages and features — confirmed before work begins. Domain and hosting charges are separate.</div>
+    </div>
+  </section>
+
   <!-- HOW IT WORKS -->
-  <section id="how" class="section-soft">
+  <section id="how">
     <div class="container">
       <div class="section-head">
         <span class="pill">Simple process</span>
@@ -269,7 +297,7 @@
   </section>
 
   <!-- FAQ -->
-  <section id="faq">
+  <section id="faq" class="section-soft">
     <div class="container faq-wrap">
       <div class="section-head">
         <span class="pill">FAQ</span>
@@ -371,6 +399,6 @@
   <script src="js/config.js?v=20261209d"></script>
   <script src="js/db.js?v=20261209d"></script>
   <script src="js/ui.js?v=20261209d"></script>
-  <script src="js/home.js?v=20261212a"></script>
+  <script src="js/home.js?v=20261212c"></script>
 </body>
 </html>

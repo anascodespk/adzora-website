@@ -24,9 +24,7 @@
   let services = [];
   try { services = await DB.getServices(); } catch (e) { console.error(e); }
 
-  if (!services.length) {
-    grid.innerHTML = `<div class="empty" style="grid-column:1/-1">Services coming soon. Contact us on WhatsApp for details.</div>`;
-  } else {
+  if (grid && services.length) {
     grid.innerHTML = services.map((s) => `
       <div class="card service-card">
         <div class="service-icon">${UI.svcIcon(s.icon, 28)}</div>
@@ -36,11 +34,15 @@
         <a href="#apply" class="btn btn-outline" data-pick="${esc(s.id)}">Apply for this</a>
       </div>`).join("");
   }
+  const offers = ["Starter Plan", "Growth Plan", "Premium Plan", "Social Media Management Only",
+    "Graphic Designing", "CSR - Customer Support", "Logistics Handling", "Meta Ads management",
+    "Google Ads management", "TikTok Ads management", "Small Product Shoot", "Model Shoot",
+    "Shopify Store", "Landing Page website", "Business Website", "Custom Website / Web App"];
   select.innerHTML = `<option value="">Select a service...</option>` +
-    services.map((s) => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("") +
+    offers.map((name) => `<option value="${esc(name)}">${esc(name)}</option>`).join("") +
     `<option value="custom">Something else / Custom package</option>`;
 
-  grid.addEventListener("click", (e) => {
+  grid?.addEventListener("click", (e) => {
     const id = e.target.closest("[data-pick]")?.dataset.pick;
     if (id) select.value = id;
   });
@@ -78,7 +80,7 @@
       email: document.getElementById("fEmail").value.trim().toLowerCase(),
       phone: document.getElementById("fPhone").value.trim(),
       serviceId: select.value,
-      serviceName: svc ? svc.name : "Custom package",
+      serviceName: svc ? svc.name : (select.value === "custom" ? "Custom package" : select.value),
       budget: document.getElementById("fBudget").value,
       message: document.getElementById("fMessage").value.trim(),
     };
