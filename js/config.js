@@ -7,9 +7,9 @@ window.SITE = {
   tagline: "We grow brands online.",
   description:
     "Adzora helps Lahore businesses get more customers with social media, SEO, paid ads, content, design and websites — clear pricing, direct WhatsApp support and progress you can track.",
-  whatsapp: "923701774985",               // <- WhatsApp number, international format, digits only
-  email: "anas.mughal03701774985@gmail.com",          // <- your business email
-  phone: "+92 370 1774985",
+  whatsapp: "923151629513",               // <- WhatsApp number, international format, digits only
+  email: "adzora.info@gmail.com",          // <- your business email
+  phone: "+92 315 1629513",
   currency: "PKR",
 };
 
